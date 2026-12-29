@@ -1,0 +1,1734 @@
+[
+  {
+    "id": 1,
+    "key": "ui_tap",
+    "event": "Ordinary button press without its own cue",
+    "path": "assets/audio/ui/ui_tap.wav",
+    "group": "ui",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.358
+  },
+  {
+    "id": 2,
+    "key": "ui_confirm",
+    "event": "Accept a dialogue",
+    "path": "assets/audio/ui/ui_confirm.wav",
+    "group": "ui",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.812
+  },
+  {
+    "id": 3,
+    "key": "ui_back",
+    "event": "Back navigation",
+    "path": "assets/audio/ui/ui_back.wav",
+    "group": "ui",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.357
+  },
+  {
+    "id": 4,
+    "key": "ui_play",
+    "event": "Home Play accepted",
+    "path": "assets/audio/ui/ui_play.wav",
+    "group": "ui",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.365
+  },
+  {
+    "id": 5,
+    "key": "ui_swipe",
+    "event": "Change menu page by swiping",
+    "path": "assets/audio/ui/ui_swipe.wav",
+    "group": "ui",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.433
+  },
+  {
+    "id": 6,
+    "key": "ui_open",
+    "event": "Modal opens",
+    "path": "assets/audio/ui/ui_open.wav",
+    "group": "ui",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.343
+  },
+  {
+    "id": 7,
+    "key": "ui_close",
+    "event": "Dismiss modal",
+    "path": "assets/audio/ui/ui_close.wav",
+    "group": "ui",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.405
+  },
+  {
+    "id": 8,
+    "key": "ui_error",
+    "event": "Invalid action",
+    "path": "assets/audio/ui/ui_error.wav",
+    "group": "ui",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.393
+  },
+  {
+    "id": 9,
+    "key": "ui_locked",
+    "event": "Tap locked item",
+    "path": "assets/audio/ui/ui_locked.wav",
+    "group": "ui",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.402
+  },
+  {
+    "id": 10,
+    "key": "ui_notification",
+    "event": "New notification appears",
+    "path": "assets/audio/ui/ui_notification.wav",
+    "group": "ui",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.803
+  },
+  {
+    "id": 11,
+    "key": "ui_transition",
+    "event": "Generic screen wipe outside VS",
+    "path": "assets/audio/ui/ui_transition.wav",
+    "group": "ui",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.507
+  },
+  {
+    "id": 12,
+    "key": "ui_scroll",
+    "event": "Equipment row snaps into view",
+    "path": "assets/audio/ui/ui_scroll.wav",
+    "group": "ui",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.37
+  },
+  {
+    "id": 13,
+    "key": "fighter_select",
+    "event": "First selection of gladiator",
+    "path": "assets/audio/armoury/fighter_select.wav",
+    "group": "armoury",
+    "loop": false,
+    "gain": 0.45,
+    "seconds": 0.371
+  },
+  {
+    "id": 14,
+    "key": "fighter_switch",
+    "event": "Change active portrait",
+    "path": "assets/audio/armoury/fighter_switch.wav",
+    "group": "armoury",
+    "loop": false,
+    "gain": 0.45,
+    "seconds": 0.465
+  },
+  {
+    "id": 15,
+    "key": "equip_helmet",
+    "event": "Fit helmet",
+    "path": "assets/audio/armoury/equip_helmet.wav",
+    "group": "armoury",
+    "loop": false,
+    "gain": 0.45,
+    "seconds": 0.434
+  },
+  {
+    "id": 16,
+    "key": "equip_armour",
+    "event": "Fit metal armour",
+    "path": "assets/audio/armoury/equip_armour.wav",
+    "group": "armoury",
+    "loop": false,
+    "gain": 0.45,
+    "seconds": 0.422
+  },
+  {
+    "id": 17,
+    "key": "equip_leather",
+    "event": "Fit leather, sandals or skirt",
+    "path": "assets/audio/armoury/equip_leather.wav",
+    "group": "armoury",
+    "loop": false,
+    "gain": 0.45,
+    "seconds": 0.596
+  },
+  {
+    "id": 18,
+    "key": "equip_sword",
+    "event": "Fit sword or dagger",
+    "path": "assets/audio/armoury/equip_sword.wav",
+    "group": "armoury",
+    "loop": false,
+    "gain": 0.45,
+    "seconds": 0.518
+  },
+  {
+    "id": 19,
+    "key": "equip_shield",
+    "event": "Fit shield",
+    "path": "assets/audio/armoury/equip_shield.wav",
+    "group": "armoury",
+    "loop": false,
+    "gain": 0.45,
+    "seconds": 0.417
+  },
+  {
+    "id": 20,
+    "key": "equip_weapon",
+    "event": "Fit other weapon",
+    "path": "assets/audio/armoury/equip_weapon.wav",
+    "group": "armoury",
+    "loop": false,
+    "gain": 0.45,
+    "seconds": 0.454
+  },
+  {
+    "id": 21,
+    "key": "equip_remove",
+    "event": "Unequip selected item",
+    "path": "assets/audio/armoury/equip_remove.wav",
+    "group": "armoury",
+    "loop": false,
+    "gain": 0.45,
+    "seconds": 0.431
+  },
+  {
+    "id": 22,
+    "key": "appearance_change",
+    "event": "Change facial feature",
+    "path": "assets/audio/armoury/appearance_change.wav",
+    "group": "armoury",
+    "loop": false,
+    "gain": 0.45,
+    "seconds": 0.789
+  },
+  {
+    "id": 23,
+    "key": "loadout_save",
+    "event": "Save All succeeds",
+    "path": "assets/audio/armoury/loadout_save.wav",
+    "group": "armoury",
+    "loop": false,
+    "gain": 0.45,
+    "seconds": 0.736
+  },
+  {
+    "id": 24,
+    "key": "scroll_open",
+    "event": "Armoury parchment opens",
+    "path": "assets/audio/armoury/scroll_open.wav",
+    "group": "armoury",
+    "loop": false,
+    "gain": 0.45,
+    "seconds": 0.598
+  },
+  {
+    "id": 25,
+    "key": "vs_transition",
+    "event": "Start crimson wipe at 0.15s",
+    "path": "assets/audio/versus/vs_transition.wav",
+    "group": "versus",
+    "loop": false,
+    "gain": 0.54,
+    "seconds": 0.535
+  },
+  {
+    "id": 26,
+    "key": "vs_team_enter",
+    "event": "Player team arrives at 0.50s",
+    "path": "assets/audio/versus/vs_team_enter.wav",
+    "group": "versus",
+    "loop": false,
+    "gain": 0.54,
+    "seconds": 0.918
+  },
+  {
+    "id": 27,
+    "key": "vs_impact",
+    "event": "Gold VS lands at 0.85s",
+    "path": "assets/audio/versus/vs_impact.wav",
+    "group": "versus",
+    "loop": false,
+    "gain": 0.54,
+    "seconds": 1.106
+  },
+  {
+    "id": 28,
+    "key": "vs_search_loop",
+    "event": "Opponent search 0.9 to 3.9s",
+    "path": "assets/audio/versus/vs_search_loop.wav",
+    "group": "versus",
+    "loop": true,
+    "gain": 0.54,
+    "seconds": 1.04
+  },
+  {
+    "id": 29,
+    "key": "vs_shuffle",
+    "event": "Silhouette change, throttle to once per 220ms",
+    "path": "assets/audio/versus/vs_shuffle.wav",
+    "group": "versus",
+    "loop": false,
+    "gain": 0.54,
+    "seconds": 0.242
+  },
+  {
+    "id": 30,
+    "key": "vs_electric_loop",
+    "event": "Opponent energy builds 0.9 to 3.9s",
+    "path": "assets/audio/versus/vs_electric_loop.wav",
+    "group": "versus",
+    "loop": true,
+    "gain": 0.54,
+    "seconds": 1.5
+  },
+  {
+    "id": 31,
+    "key": "vs_spark",
+    "event": "Arc flashes during search",
+    "path": "assets/audio/versus/vs_spark.wav",
+    "group": "versus",
+    "loop": false,
+    "gain": 0.54,
+    "seconds": 0.298
+  },
+  {
+    "id": 32,
+    "key": "vs_reveal",
+    "event": "Three opponents revealed at 3.9s",
+    "path": "assets/audio/versus/vs_reveal.wav",
+    "group": "versus",
+    "loop": false,
+    "gain": 0.54,
+    "seconds": 1.14
+  },
+  {
+    "id": 33,
+    "key": "vs_landing",
+    "event": "Opposing trio lands at 4.06s, once",
+    "path": "assets/audio/versus/vs_landing.wav",
+    "group": "versus",
+    "loop": false,
+    "gain": 0.54,
+    "seconds": 0.88
+  },
+  {
+    "id": 34,
+    "key": "vs_ready",
+    "event": "Teams ready at 4.4s",
+    "path": "assets/audio/versus/vs_ready.wav",
+    "group": "versus",
+    "loop": false,
+    "gain": 0.54,
+    "seconds": 1.058
+  },
+  {
+    "id": 35,
+    "key": "countdown",
+    "event": "Each number at 5.4, 6.2 and 7s",
+    "path": "assets/audio/versus/countdown.wav",
+    "group": "versus",
+    "loop": false,
+    "gain": 0.54,
+    "seconds": 0.907
+  },
+  {
+    "id": 36,
+    "key": "battle_horn",
+    "event": "Final countdown ends at 7.8s",
+    "path": "assets/audio/versus/battle_horn.wav",
+    "group": "versus",
+    "loop": false,
+    "gain": 0.54,
+    "seconds": 2.0
+  },
+  {
+    "id": 37,
+    "key": "battle_transition",
+    "event": "Arena entry wipe at 7.8s",
+    "path": "assets/audio/versus/battle_transition.wav",
+    "group": "versus",
+    "loop": false,
+    "gain": 0.54,
+    "seconds": 0.553
+  },
+  {
+    "id": 38,
+    "key": "footstep_01",
+    "event": "Sand foot contact variation 1",
+    "path": "assets/audio/movement/footstep_01.wav",
+    "group": "movement",
+    "loop": false,
+    "gain": 0.26,
+    "seconds": 0.44
+  },
+  {
+    "id": 39,
+    "key": "footstep_02",
+    "event": "Sand foot contact variation 2",
+    "path": "assets/audio/movement/footstep_02.wav",
+    "group": "movement",
+    "loop": false,
+    "gain": 0.26,
+    "seconds": 0.42
+  },
+  {
+    "id": 40,
+    "key": "footstep_03",
+    "event": "Sand foot contact variation 3",
+    "path": "assets/audio/movement/footstep_03.wav",
+    "group": "movement",
+    "loop": false,
+    "gain": 0.26,
+    "seconds": 0.419
+  },
+  {
+    "id": 41,
+    "key": "footstep_04",
+    "event": "Sand foot contact variation 4",
+    "path": "assets/audio/movement/footstep_04.wav",
+    "group": "movement",
+    "loop": false,
+    "gain": 0.26,
+    "seconds": 0.44
+  },
+  {
+    "id": 42,
+    "key": "run_armour",
+    "event": "Armoured runner every third stride",
+    "path": "assets/audio/movement/run_armour.wav",
+    "group": "movement",
+    "loop": false,
+    "gain": 0.26,
+    "seconds": 0.659
+  },
+  {
+    "id": 43,
+    "key": "jump",
+    "event": "Leave ground",
+    "path": "assets/audio/movement/jump.wav",
+    "group": "movement",
+    "loop": false,
+    "gain": 0.26,
+    "seconds": 0.287
+  },
+  {
+    "id": 44,
+    "key": "double_jump",
+    "event": "Second airborne jump",
+    "path": "assets/audio/movement/double_jump.wav",
+    "group": "movement",
+    "loop": false,
+    "gain": 0.26,
+    "seconds": 0.382
+  },
+  {
+    "id": 45,
+    "key": "land_light",
+    "event": "Short fall landing",
+    "path": "assets/audio/movement/land_light.wav",
+    "group": "movement",
+    "loop": false,
+    "gain": 0.26,
+    "seconds": 0.444
+  },
+  {
+    "id": 46,
+    "key": "land_heavy",
+    "event": "High jump landing",
+    "path": "assets/audio/movement/land_heavy.wav",
+    "group": "movement",
+    "loop": false,
+    "gain": 0.26,
+    "seconds": 0.39
+  },
+  {
+    "id": 47,
+    "key": "slide",
+    "event": "Slide begins",
+    "path": "assets/audio/movement/slide.wav",
+    "group": "movement",
+    "loop": false,
+    "gain": 0.26,
+    "seconds": 0.585
+  },
+  {
+    "id": 48,
+    "key": "dash",
+    "event": "Dash starts",
+    "path": "assets/audio/movement/dash.wav",
+    "group": "movement",
+    "loop": false,
+    "gain": 0.26,
+    "seconds": 0.303
+  },
+  {
+    "id": 49,
+    "key": "fall",
+    "event": "Body hits floor",
+    "path": "assets/audio/movement/fall.wav",
+    "group": "movement",
+    "loop": false,
+    "gain": 0.26,
+    "seconds": 0.409
+  },
+  {
+    "id": 50,
+    "key": "get_up",
+    "event": "Rise after knockdown",
+    "path": "assets/audio/movement/get_up.wav",
+    "group": "movement",
+    "loop": false,
+    "gain": 0.26,
+    "seconds": 0.573
+  },
+  {
+    "id": 51,
+    "key": "punch_swing_01",
+    "event": "Punch windup variation 1",
+    "path": "assets/audio/combat/punch_swing_01.wav",
+    "group": "combat",
+    "loop": false,
+    "gain": 0.65,
+    "seconds": 0.263
+  },
+  {
+    "id": 52,
+    "key": "punch_swing_02",
+    "event": "Punch windup variation 2",
+    "path": "assets/audio/combat/punch_swing_02.wav",
+    "group": "combat",
+    "loop": false,
+    "gain": 0.65,
+    "seconds": 0.328
+  },
+  {
+    "id": 53,
+    "key": "punch_hit_01",
+    "event": "Punch contact variation 1",
+    "path": "assets/audio/combat/punch_hit_01.wav",
+    "group": "combat",
+    "loop": false,
+    "gain": 0.65,
+    "seconds": 0.383
+  },
+  {
+    "id": 54,
+    "key": "punch_hit_02",
+    "event": "Punch contact variation 2",
+    "path": "assets/audio/combat/punch_hit_02.wav",
+    "group": "combat",
+    "loop": false,
+    "gain": 0.65,
+    "seconds": 0.341
+  },
+  {
+    "id": 55,
+    "key": "punch_hit_03",
+    "event": "Heavy punch contact",
+    "path": "assets/audio/combat/punch_hit_03.wav",
+    "group": "combat",
+    "loop": false,
+    "gain": 0.65,
+    "seconds": 0.361
+  },
+  {
+    "id": 56,
+    "key": "kick_swing",
+    "event": "Kick windup",
+    "path": "assets/audio/combat/kick_swing.wav",
+    "group": "combat",
+    "loop": false,
+    "gain": 0.65,
+    "seconds": 0.371
+  },
+  {
+    "id": 57,
+    "key": "kick_hit",
+    "event": "Kick connects",
+    "path": "assets/audio/combat/kick_hit.wav",
+    "group": "combat",
+    "loop": false,
+    "gain": 0.65,
+    "seconds": 0.404
+  },
+  {
+    "id": 58,
+    "key": "tackle_launch",
+    "event": "Tackle starts",
+    "path": "assets/audio/combat/tackle_launch.wav",
+    "group": "combat",
+    "loop": false,
+    "gain": 0.65,
+    "seconds": 0.459
+  },
+  {
+    "id": 59,
+    "key": "tackle_hit",
+    "event": "Tackle connects",
+    "path": "assets/audio/combat/tackle_hit.wav",
+    "group": "combat",
+    "loop": false,
+    "gain": 0.65,
+    "seconds": 0.526
+  },
+  {
+    "id": 60,
+    "key": "tackle_ground",
+    "event": "Tackled pair reaches ground",
+    "path": "assets/audio/combat/tackle_ground.wav",
+    "group": "combat",
+    "loop": false,
+    "gain": 0.65,
+    "seconds": 0.499
+  },
+  {
+    "id": 61,
+    "key": "air_attack",
+    "event": "Aerial strike starts",
+    "path": "assets/audio/combat/air_attack.wav",
+    "group": "combat",
+    "loop": false,
+    "gain": 0.65,
+    "seconds": 0.399
+  },
+  {
+    "id": 62,
+    "key": "critical_hit",
+    "event": "Critical damage replaces ordinary hit",
+    "path": "assets/audio/combat/critical_hit.wav",
+    "group": "combat",
+    "loop": false,
+    "gain": 0.65,
+    "seconds": 0.682
+  },
+  {
+    "id": 63,
+    "key": "knockback",
+    "event": "Strong launch away from attacker",
+    "path": "assets/audio/combat/knockback.wav",
+    "group": "combat",
+    "loop": false,
+    "gain": 0.65,
+    "seconds": 0.375
+  },
+  {
+    "id": 64,
+    "key": "knockout",
+    "event": "Decisive finishing blow",
+    "path": "assets/audio/combat/knockout.wav",
+    "group": "combat",
+    "loop": false,
+    "gain": 0.65,
+    "seconds": 0.999
+  },
+  {
+    "id": 65,
+    "key": "sword_swing_01",
+    "event": "Blade swing variation 1",
+    "path": "assets/audio/weapons/sword_swing_01.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.35
+  },
+  {
+    "id": 66,
+    "key": "sword_swing_02",
+    "event": "Blade swing variation 2",
+    "path": "assets/audio/weapons/sword_swing_02.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.417
+  },
+  {
+    "id": 67,
+    "key": "sword_hit_01",
+    "event": "Blade connects variation 1",
+    "path": "assets/audio/weapons/sword_hit_01.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.426
+  },
+  {
+    "id": 68,
+    "key": "sword_hit_02",
+    "event": "Blade connects variation 2",
+    "path": "assets/audio/weapons/sword_hit_02.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.41
+  },
+  {
+    "id": 69,
+    "key": "sword_clash_01",
+    "event": "Blade parry variation 1",
+    "path": "assets/audio/weapons/sword_clash_01.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 1.243
+  },
+  {
+    "id": 70,
+    "key": "sword_clash_02",
+    "event": "Blade parry variation 2",
+    "path": "assets/audio/weapons/sword_clash_02.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 1.225
+  },
+  {
+    "id": 71,
+    "key": "axe_swing",
+    "event": "Axe windup",
+    "path": "assets/audio/weapons/axe_swing.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.381
+  },
+  {
+    "id": 72,
+    "key": "axe_hit",
+    "event": "Axe connects",
+    "path": "assets/audio/weapons/axe_hit.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.535
+  },
+  {
+    "id": 73,
+    "key": "mace_swing",
+    "event": "Mace windup",
+    "path": "assets/audio/weapons/mace_swing.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.413
+  },
+  {
+    "id": 74,
+    "key": "mace_hit",
+    "event": "Mace connects",
+    "path": "assets/audio/weapons/mace_hit.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.525
+  },
+  {
+    "id": 75,
+    "key": "spear_thrust",
+    "event": "Spear or trident thrust",
+    "path": "assets/audio/weapons/spear_thrust.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.411
+  },
+  {
+    "id": 76,
+    "key": "spear_hit",
+    "event": "Spear connects",
+    "path": "assets/audio/weapons/spear_hit.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.359
+  },
+  {
+    "id": 77,
+    "key": "trident_hit",
+    "event": "Trident connects",
+    "path": "assets/audio/weapons/trident_hit.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.422
+  },
+  {
+    "id": 78,
+    "key": "dagger_swing",
+    "event": "Dagger swipe",
+    "path": "assets/audio/weapons/dagger_swing.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.284
+  },
+  {
+    "id": 79,
+    "key": "shield_raise",
+    "event": "Guard begins",
+    "path": "assets/audio/weapons/shield_raise.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.447
+  },
+  {
+    "id": 80,
+    "key": "shield_block_metal",
+    "event": "Strike blocked by iron shield",
+    "path": "assets/audio/weapons/shield_block_metal.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 1.264
+  },
+  {
+    "id": 81,
+    "key": "shield_block_wood",
+    "event": "Strike blocked by wooden shield",
+    "path": "assets/audio/weapons/shield_block_wood.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.364
+  },
+  {
+    "id": 82,
+    "key": "shield_bash",
+    "event": "Bash connects",
+    "path": "assets/audio/weapons/shield_bash.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.474
+  },
+  {
+    "id": 83,
+    "key": "shield_break",
+    "event": "Shield destroyed",
+    "path": "assets/audio/weapons/shield_break.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.385
+  },
+  {
+    "id": 84,
+    "key": "armour_hit",
+    "event": "Armour absorbs strike",
+    "path": "assets/audio/weapons/armour_hit.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.385
+  },
+  {
+    "id": 85,
+    "key": "weapon_drop",
+    "event": "Weapon hits sand",
+    "path": "assets/audio/weapons/weapon_drop.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.425
+  },
+  {
+    "id": 86,
+    "key": "weapon_pickup",
+    "event": "Weapon collected",
+    "path": "assets/audio/weapons/weapon_pickup.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.751
+  },
+  {
+    "id": 87,
+    "key": "weapon_throw",
+    "event": "Release thrown weapon",
+    "path": "assets/audio/weapons/weapon_throw.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.401
+  },
+  {
+    "id": 88,
+    "key": "weapon_miss",
+    "event": "Miss only if no swing sound played",
+    "path": "assets/audio/weapons/weapon_miss.wav",
+    "group": "weapons",
+    "loop": false,
+    "gain": 0.53,
+    "seconds": 0.375
+  },
+  {
+    "id": 89,
+    "key": "grunt_attack_01",
+    "event": "Attack effort 1",
+    "path": "assets/audio/fighters/grunt_attack_01.wav",
+    "group": "fighters",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.561
+  },
+  {
+    "id": 90,
+    "key": "grunt_attack_02",
+    "event": "Attack effort 2",
+    "path": "assets/audio/fighters/grunt_attack_02.wav",
+    "group": "fighters",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.708
+  },
+  {
+    "id": 91,
+    "key": "grunt_attack_03",
+    "event": "Attack effort 3",
+    "path": "assets/audio/fighters/grunt_attack_03.wav",
+    "group": "fighters",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.585
+  },
+  {
+    "id": 92,
+    "key": "grunt_hit_01",
+    "event": "Light pain response",
+    "path": "assets/audio/fighters/grunt_hit_01.wav",
+    "group": "fighters",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.662
+  },
+  {
+    "id": 93,
+    "key": "grunt_hit_02",
+    "event": "Medium pain response",
+    "path": "assets/audio/fighters/grunt_hit_02.wav",
+    "group": "fighters",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.767
+  },
+  {
+    "id": 94,
+    "key": "grunt_hit_03",
+    "event": "Strong pain response",
+    "path": "assets/audio/fighters/grunt_hit_03.wav",
+    "group": "fighters",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.79
+  },
+  {
+    "id": 95,
+    "key": "grunt_jump",
+    "event": "Occasional jump effort",
+    "path": "assets/audio/fighters/grunt_jump.wav",
+    "group": "fighters",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.481
+  },
+  {
+    "id": 96,
+    "key": "grunt_tackle",
+    "event": "Charging yell",
+    "path": "assets/audio/fighters/grunt_tackle.wav",
+    "group": "fighters",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.702
+  },
+  {
+    "id": 97,
+    "key": "grunt_fall",
+    "event": "Falling reaction",
+    "path": "assets/audio/fighters/grunt_fall.wav",
+    "group": "fighters",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.425
+  },
+  {
+    "id": 98,
+    "key": "fighter_defeat",
+    "event": "Defeated fighter",
+    "path": "assets/audio/fighters/fighter_defeat.wav",
+    "group": "fighters",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 1.08
+  },
+  {
+    "id": 99,
+    "key": "fighter_victory",
+    "event": "Winning fighter",
+    "path": "assets/audio/fighters/fighter_victory.wav",
+    "group": "fighters",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.629
+  },
+  {
+    "id": 100,
+    "key": "fighter_taunt",
+    "event": "Taunt animation",
+    "path": "assets/audio/fighters/fighter_taunt.wav",
+    "group": "fighters",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 0.641
+  },
+  {
+    "id": 101,
+    "key": "fighter_battlecry",
+    "event": "Team entrance battle cry",
+    "path": "assets/audio/fighters/fighter_battlecry.wav",
+    "group": "fighters",
+    "loop": false,
+    "gain": 0.42,
+    "seconds": 1.3
+  },
+  {
+    "id": 102,
+    "key": "lion_idle",
+    "event": "Nearby resting lion",
+    "path": "assets/audio/hazards/lion_idle.wav",
+    "group": "hazards",
+    "loop": false,
+    "gain": 0.47,
+    "seconds": 1.77
+  },
+  {
+    "id": 103,
+    "key": "lion_growl",
+    "event": "Enter warning range",
+    "path": "assets/audio/hazards/lion_growl.wav",
+    "group": "hazards",
+    "loop": false,
+    "gain": 0.47,
+    "seconds": 1.222
+  },
+  {
+    "id": 104,
+    "key": "lion_roar_01",
+    "event": "Aggro roar variation 1",
+    "path": "assets/audio/hazards/lion_roar_01.wav",
+    "group": "hazards",
+    "loop": false,
+    "gain": 0.47,
+    "seconds": 1.2
+  },
+  {
+    "id": 105,
+    "key": "lion_roar_02",
+    "event": "Aggro roar variation 2",
+    "path": "assets/audio/hazards/lion_roar_02.wav",
+    "group": "hazards",
+    "loop": false,
+    "gain": 0.47,
+    "seconds": 1.524
+  },
+  {
+    "id": 106,
+    "key": "lion_lunge",
+    "event": "Lion lunges",
+    "path": "assets/audio/hazards/lion_lunge.wav",
+    "group": "hazards",
+    "loop": false,
+    "gain": 0.47,
+    "seconds": 1.651
+  },
+  {
+    "id": 107,
+    "key": "lion_bite",
+    "event": "Bite connects",
+    "path": "assets/audio/hazards/lion_bite.wav",
+    "group": "hazards",
+    "loop": false,
+    "gain": 0.47,
+    "seconds": 0.5
+  },
+  {
+    "id": 108,
+    "key": "lion_paws",
+    "event": "Paw strikes sand",
+    "path": "assets/audio/hazards/lion_paws.wav",
+    "group": "hazards",
+    "loop": false,
+    "gain": 0.47,
+    "seconds": 0.529
+  },
+  {
+    "id": 109,
+    "key": "chain_idle",
+    "event": "Idle collar movement",
+    "path": "assets/audio/hazards/chain_idle.wav",
+    "group": "hazards",
+    "loop": false,
+    "gain": 0.47,
+    "seconds": 0.846
+  },
+  {
+    "id": 110,
+    "key": "chain_pull",
+    "event": "Lion pulls chain",
+    "path": "assets/audio/hazards/chain_pull.wav",
+    "group": "hazards",
+    "loop": false,
+    "gain": 0.47,
+    "seconds": 0.473
+  },
+  {
+    "id": 111,
+    "key": "chain_snap_tight",
+    "event": "Chain first reaches its limit",
+    "path": "assets/audio/hazards/chain_snap_tight.wav",
+    "group": "hazards",
+    "loop": false,
+    "gain": 0.47,
+    "seconds": 1.942
+  },
+  {
+    "id": 112,
+    "key": "gate_open",
+    "event": "Gate opens",
+    "path": "assets/audio/hazards/gate_open.wav",
+    "group": "hazards",
+    "loop": false,
+    "gain": 0.47,
+    "seconds": 1.882
+  },
+  {
+    "id": 113,
+    "key": "gate_close",
+    "event": "Gate shuts",
+    "path": "assets/audio/hazards/gate_close.wav",
+    "group": "hazards",
+    "loop": false,
+    "gain": 0.47,
+    "seconds": 0.453
+  },
+  {
+    "id": 114,
+    "key": "wall_collision",
+    "event": "Heavy impact against wall",
+    "path": "assets/audio/hazards/wall_collision.wav",
+    "group": "hazards",
+    "loop": false,
+    "gain": 0.47,
+    "seconds": 0.502
+  },
+  {
+    "id": 115,
+    "key": "crowd_menu_loop",
+    "event": "Home arena background",
+    "path": "assets/audio/arena/crowd_menu_loop.wav",
+    "group": "arena",
+    "loop": true,
+    "gain": 0.15,
+    "seconds": 9.65
+  },
+  {
+    "id": 116,
+    "key": "crowd_battle_loop",
+    "event": "Active match crowd bed",
+    "path": "assets/audio/arena/crowd_battle_loop.wav",
+    "group": "arena",
+    "loop": true,
+    "gain": 0.15,
+    "seconds": 9.65
+  },
+  {
+    "id": 117,
+    "key": "crowd_cheer_small",
+    "event": "Good strike",
+    "path": null,
+    "group": "arena",
+    "loop": false,
+    "gain": 0.15
+  },
+  {
+    "id": 118,
+    "key": "crowd_cheer_medium",
+    "event": "Big tackle",
+    "path": null,
+    "group": "arena",
+    "loop": false,
+    "gain": 0.15
+  },
+  {
+    "id": 119,
+    "key": "crowd_cheer_large",
+    "event": "Knockout",
+    "path": null,
+    "group": "arena",
+    "loop": false,
+    "gain": 0.15
+  },
+  {
+    "id": 120,
+    "key": "crowd_gasp",
+    "event": "Near miss or lion attack",
+    "path": null,
+    "group": "arena",
+    "loop": false,
+    "gain": 0.15
+  },
+  {
+    "id": 121,
+    "key": "crowd_boo",
+    "event": "Negative crowd event",
+    "path": null,
+    "group": "arena",
+    "loop": false,
+    "gain": 0.15
+  },
+  {
+    "id": 122,
+    "key": "crowd_chant",
+    "event": "Mid-battle crowd swell",
+    "path": null,
+    "group": "arena",
+    "loop": false,
+    "gain": 0.15
+  },
+  {
+    "id": 123,
+    "key": "crowd_laugh",
+    "event": "Comical fall",
+    "path": null,
+    "group": "arena",
+    "loop": false,
+    "gain": 0.15
+  },
+  {
+    "id": 124,
+    "key": "crowd_victory",
+    "event": "Winning team revealed",
+    "path": null,
+    "group": "arena",
+    "loop": false,
+    "gain": 0.15
+  },
+  {
+    "id": 125,
+    "key": "torch_loop",
+    "event": "Visible brazier ambience",
+    "path": "assets/audio/arena/torch_loop.wav",
+    "group": "arena",
+    "loop": true,
+    "gain": 0.15,
+    "seconds": 7.65
+  },
+  {
+    "id": 126,
+    "key": "wind_loop",
+    "event": "Windy arena ambience",
+    "path": "assets/audio/arena/wind_loop.wav",
+    "group": "arena",
+    "loop": true,
+    "gain": 0.15,
+    "seconds": 7.65
+  },
+  {
+    "id": 127,
+    "key": "banner_flap",
+    "event": "Flag gust",
+    "path": "assets/audio/arena/banner_flap.wav",
+    "group": "arena",
+    "loop": false,
+    "gain": 0.15,
+    "seconds": 8.0
+  },
+  {
+    "id": 128,
+    "key": "announce_gladiators",
+    "event": "Team introduction",
+    "path": "assets/audio/announcer/announce_gladiators.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 1.993
+  },
+  {
+    "id": 129,
+    "key": "announce_prepare",
+    "event": "Both teams revealed",
+    "path": "assets/audio/announcer/announce_prepare.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 2.16
+  },
+  {
+    "id": 130,
+    "key": "announce_fight",
+    "event": "Combat controls enabled",
+    "path": "assets/audio/announcer/announce_fight.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 2.145
+  },
+  {
+    "id": 131,
+    "key": "announce_firstblood",
+    "event": "First elimination",
+    "path": "assets/audio/announcer/announce_firstblood.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 1.988
+  },
+  {
+    "id": 132,
+    "key": "announce_brutal",
+    "event": "Heavy knockout",
+    "path": "assets/audio/announcer/announce_brutal.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 2.049
+  },
+  {
+    "id": 133,
+    "key": "announce_incredible",
+    "event": "Exceptional combo",
+    "path": "assets/audio/announcer/announce_incredible.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 2.146
+  },
+  {
+    "id": 134,
+    "key": "announce_double",
+    "event": "Two quick eliminations by one fighter",
+    "path": "assets/audio/announcer/announce_double.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 2.038
+  },
+  {
+    "id": 135,
+    "key": "announce_lastman",
+    "event": "Team reduced to one fighter",
+    "path": "assets/audio/announcer/announce_lastman.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 2.184
+  },
+  {
+    "id": 136,
+    "key": "announce_tenseconds",
+    "event": "Timer crosses 10s",
+    "path": "assets/audio/announcer/announce_tenseconds.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 1.997
+  },
+  {
+    "id": 137,
+    "key": "announce_suddendeath",
+    "event": "Sudden death begins",
+    "path": "assets/audio/announcer/announce_suddendeath.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 2.111
+  },
+  {
+    "id": 138,
+    "key": "announce_victory",
+    "event": "Player wins",
+    "path": "assets/audio/announcer/announce_victory.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 1.344
+  },
+  {
+    "id": 139,
+    "key": "announce_defeat",
+    "event": "Player loses",
+    "path": "assets/audio/announcer/announce_defeat.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 1.176
+  },
+  {
+    "id": 140,
+    "key": "announce_draw",
+    "event": "Draw declared",
+    "path": "assets/audio/announcer/announce_draw.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 1.656
+  },
+  {
+    "id": 141,
+    "key": "announce_champion",
+    "event": "League championship won",
+    "path": "assets/audio/announcer/announce_champion.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 2.975
+  },
+  {
+    "id": 142,
+    "key": "timer_warning",
+    "event": "Final seconds tick",
+    "path": "assets/audio/announcer/timer_warning.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 0.259
+  },
+  {
+    "id": 143,
+    "key": "match_end",
+    "event": "Match clock ends",
+    "path": "assets/audio/announcer/match_end.wav",
+    "group": "announcer",
+    "loop": false,
+    "gain": 0.68,
+    "seconds": 3.0
+  },
+  {
+    "id": 144,
+    "key": "coin_single",
+    "event": "Single coin",
+    "path": "assets/audio/rewards/coin_single.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 0.624
+  },
+  {
+    "id": 145,
+    "key": "coin_collect",
+    "event": "Coin bundle",
+    "path": "assets/audio/rewards/coin_collect.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 1.073
+  },
+  {
+    "id": 146,
+    "key": "coin_count_loop",
+    "event": "While balance rolls upwards",
+    "path": "assets/audio/rewards/coin_count_loop.wav",
+    "group": "rewards",
+    "loop": true,
+    "gain": 0.39,
+    "seconds": 0.72
+  },
+  {
+    "id": 147,
+    "key": "gem_collect",
+    "event": "Receive gems",
+    "path": "assets/audio/rewards/gem_collect.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 0.895
+  },
+  {
+    "id": 148,
+    "key": "chest_unlock",
+    "event": "Chest lock opens",
+    "path": "assets/audio/rewards/chest_unlock.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 0.429
+  },
+  {
+    "id": 149,
+    "key": "chest_open",
+    "event": "Lid opens",
+    "path": "assets/audio/rewards/chest_open.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 1.805
+  },
+  {
+    "id": 150,
+    "key": "chest_reveal",
+    "event": "Item appears in chest",
+    "path": "assets/audio/rewards/chest_reveal.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 1.053
+  },
+  {
+    "id": 151,
+    "key": "reward_common",
+    "event": "Common prize",
+    "path": "assets/audio/rewards/reward_common.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 0.604
+  },
+  {
+    "id": 152,
+    "key": "reward_rare",
+    "event": "Rare prize",
+    "path": "assets/audio/rewards/reward_rare.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 0.892
+  },
+  {
+    "id": 153,
+    "key": "reward_epic",
+    "event": "Epic prize",
+    "path": "assets/audio/rewards/reward_epic.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 0.815
+  },
+  {
+    "id": 154,
+    "key": "reward_legendary",
+    "event": "Legendary prize",
+    "path": "assets/audio/rewards/reward_legendary.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 1.325
+  },
+  {
+    "id": 155,
+    "key": "xp_gain",
+    "event": "XP bar fills",
+    "path": "assets/audio/rewards/xp_gain.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 1.133
+  },
+  {
+    "id": 156,
+    "key": "level_up",
+    "event": "Level increases",
+    "path": "assets/audio/rewards/level_up.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 1.202
+  },
+  {
+    "id": 157,
+    "key": "rank_up",
+    "event": "League promotion",
+    "path": "assets/audio/rewards/rank_up.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 1.222
+  },
+  {
+    "id": 158,
+    "key": "achievement",
+    "event": "Achievement earned",
+    "path": "assets/audio/rewards/achievement.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 0.785
+  },
+  {
+    "id": 159,
+    "key": "daily_gift",
+    "event": "Daily bonus collected",
+    "path": "assets/audio/rewards/daily_gift.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 0.727
+  },
+  {
+    "id": 160,
+    "key": "challenge_complete",
+    "event": "Challenge finished",
+    "path": "assets/audio/rewards/challenge_complete.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 0.806
+  },
+  {
+    "id": 161,
+    "key": "store_purchase",
+    "event": "Purchase confirmed",
+    "path": "assets/audio/rewards/store_purchase.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 0.69
+  },
+  {
+    "id": 162,
+    "key": "insufficient_funds",
+    "event": "Purchase rejected for low balance",
+    "path": "assets/audio/rewards/insufficient_funds.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 0.382
+  },
+  {
+    "id": 163,
+    "key": "fighter_unlock",
+    "event": "New recruit revealed",
+    "path": "assets/audio/rewards/fighter_unlock.wav",
+    "group": "rewards",
+    "loop": false,
+    "gain": 0.39,
+    "seconds": 1.343
+  },
+  {
+    "id": 164,
+    "key": "music_home",
+    "event": "Home and league menus",
+    "path": "assets/audio/music/music_home.mp3",
+    "group": "music",
+    "loop": true,
+    "gain": 0.21,
+    "seconds": 59.94
+  },
+  {
+    "id": 165,
+    "key": "music_armoury",
+    "event": "My Legion",
+    "path": "assets/audio/music/music_armoury.mp3",
+    "group": "music",
+    "loop": true,
+    "gain": 0.21,
+    "seconds": 59.94
+  },
+  {
+    "id": 166,
+    "key": "music_matchmaking",
+    "event": "Play to battle wipe",
+    "path": "assets/audio/music/music_matchmaking.mp3",
+    "group": "music",
+    "loop": false,
+    "gain": 0.21,
+    "seconds": 8.0
+  },
+  {
+    "id": 167,
+    "key": "music_battle_01",
+    "event": "Battle rotation 1",
+    "path": "assets/audio/music/music_battle_01.mp3",
+    "group": "music",
+    "loop": true,
+    "gain": 0.21,
+    "seconds": 89.94
+  },
+  {
+    "id": 168,
+    "key": "music_battle_02",
+    "event": "Battle rotation 2",
+    "path": "assets/audio/music/music_battle_02.mp3",
+    "group": "music",
+    "loop": true,
+    "gain": 0.21,
+    "seconds": 89.94
+  },
+  {
+    "id": 169,
+    "key": "music_battle_03",
+    "event": "Battle rotation 3",
+    "path": "assets/audio/music/music_battle_03.mp3",
+    "group": "music",
+    "loop": true,
+    "gain": 0.21,
+    "seconds": 89.94
+  },
+  {
+    "id": 170,
+    "key": "music_final_seconds",
+    "event": "15s remaining",
+    "path": "assets/audio/music/music_final_seconds.mp3",
+    "group": "music",
+    "loop": false,
+    "gain": 0.21,
+    "seconds": 15.0
+  },
+  {
+    "id": 171,
+    "key": "music_victory",
+    "event": "Victory panel",
+    "path": "assets/audio/music/music_victory.mp3",
+    "group": "music",
+    "loop": false,
+    "gain": 0.21,
+    "seconds": 8.0
+  },
+  {
+    "id": 172,
+    "key": "music_defeat",
+    "event": "Defeat panel",
+    "path": "assets/audio/music/music_defeat.mp3",
+    "group": "music",
+    "loop": false,
+    "gain": 0.21,
+    "seconds": 6.0
+  },
+  {
+    "id": 173,
+    "key": "music_champion",
+    "event": "Championship results",
+    "path": "assets/audio/music/music_champion.mp3",
+    "group": "music",
+    "loop": false,
+    "gain": 0.21,
+    "seconds": 12.0
+  },
+  {
+    "id": 174,
+    "key": "music_store",
+    "event": "Shop open",
+    "path": "assets/audio/music/music_store.mp3",
+    "group": "music",
+    "loop": true,
+    "gain": 0.21,
+    "seconds": 59.94
+  }
+]
