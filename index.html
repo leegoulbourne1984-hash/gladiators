@@ -2408,6 +2408,8 @@ function sfxAt(key,x,o={}){
 // ---- the crowd's roar ----
 // The pack has no cheers, so this is its own crowd recording again, brighter and higher, over the steady murmur. It is one
 // sound whose loudness follows the excitement (0 to 1), so falls close together swell it instead of piling up.
+// How loud the crowd is: at home, during a fight, and the roar at its height. Lee found 0.6, 1 and 0.3 too loud.
+const CROWD={home:.35,fight:.55,roar:.11}
 const ROAR={now:0,hold:0,on:null}
 function crowdRoar(size){ROAR.now=Math.max(ROAR.now,size);ROAR.hold=.35+size*.9}
 function stepRoar(dt,playing){
@@ -2417,7 +2419,7 @@ function stepRoar(dt,playing){
   const g=c.createGain(),f=c.createBiquadFilter();f.type='highshelf';f.frequency.value=1100;f.gain.value=7;g.gain.value=0;f.connect(g);g.connect(SOUND.bus.arena)
   const all=[[1,3.1],[1.16,6.2],[1.32,1.4]].map(([rate,at])=>{const s=c.createBufferSource();s.buffer=b;s.loop=true;s.playbackRate.value=rate;s.connect(f);s.start(0,at);return s});ROAR.on={g,all,level:0}
  }
- const o=ROAR.on,want=ROAR.now*.3
+ const o=ROAR.on,want=ROAR.now*CROWD.roar
  // Up fast, down slowly. Once it is silent the copies are let go.
  if(Math.abs(o.level-want)>.004||!want){o.level=want;o.g.gain.setTargetAtTime(want,c.currentTime,playing?.09:.05)}
  if(!want){for(const s of o.all)s.stop(c.currentTime+.4);o.all[0].onended=()=>o.g.disconnect();ROAR.on=null}
@@ -2454,8 +2456,8 @@ function syncAudio(dt=.016){
  for(const v of [...SOUND.voices])if(!v.over&&!v.keep&&(v.scene!==scene||still))endVoice(v)
  const t=versus.t,seek=scene==='versus'&&versus.shown&&t>=VT.search&&t<VT.reveal,fight=scene==='battle'&&!still&&!over
  stepRoar(dt,scene==='battle'&&!still)
- setLoop('crowd_menu_loop',scene==='home'?.6:0)
- setLoop('crowd_battle_loop',scene==='battle'&&!still?1:0);setLoop('torch_loop',fight?.55:0)
+ setLoop('crowd_menu_loop',scene==='home'?CROWD.home:0)
+ setLoop('crowd_battle_loop',scene==='battle'&&!still?CROWD.fight:0);setLoop('torch_loop',fight?.55:0)
  setLoop('vs_search_loop',seek?.4:0,t>VT.slow?.62:1);setLoop('vs_electric_loop',seek?.28:0)
  setTune(scene==='home'?'music_home':scene==='armoury'?'music_armoury':scene==='versus'?(t<VT.out?'music_matchmaking':null):scene==='battle'&&!still?(over?(over.team===me.team?'music_victory':'music_defeat'):TRACKS[SOUND.track]):null,scene==='versus'?t:SOUND.back&&SOUND.rest&&SOUND.rest.key===TRACKS[SOUND.track]?SOUND.rest.at:0);SOUND.back=still   // after a pause the tune carries on
 }
