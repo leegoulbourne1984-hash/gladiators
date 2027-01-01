@@ -16,7 +16,7 @@ footer button{height:min(24vh,11.6vw);opacity:.94}#stick{height:min(32vh,16vw);o
 #jump{background:linear-gradient(#fd5140,#ba1314)}#attack{background:linear-gradient(#ffb52e,#c7600c)}#block{background:linear-gradient(#378ed0,#163f85)}
 footer button{flex-direction:column;font-size:3.1vh;letter-spacing:.16vh;text-shadow:0 .25vh #35190a}footer svg{height:45%}
 #stick{background:#4020129c;border-color:#ffdc91}#stick svg{width:98%;height:98%}#nub{position:absolute;width:44%;height:44%;border-radius:50%;background:linear-gradient(#fff7cc,#efaa4c);box-shadow:0 0 0 .55vh #4a210f,0 1vh 1vh #16090088,inset 0 .65vh #fff6bf}
-footer .throw{background:linear-gradient(#ffe27a,#b9730f)!important;color:#4a210f!important;text-shadow:none!important}footer .throw svg{filter:none}.ball #block{display:none}.ball #stick svg{clip-path:inset(28% 0)}button:active,footer button.on{filter:brightness(1.35);transform:translateY(.45vh)}
+footer .throw{background:linear-gradient(#ffe27a,#b9730f)!important;color:#4a210f!important;text-shadow:none!important}footer .throw svg{filter:none}.ball #block{display:none}button:active,footer button.on{filter:brightness(1.35);transform:translateY(.45vh)}
 #hint{align-self:center;flex:1 1 0;min-width:0;transition:opacity .6s;text-wrap:balance;line-height:1.25;text-align:center;font-size:2.85vh;letter-spacing:.18vh;text-shadow:0 .4vh #572b17}small{display:block;color:#ffe0a0;font-size:2.5vh;letter-spacing:.04vh;margin-top:1vh}
 #msg,#rotate{position:absolute;inset:0;background:#29160dd9;display:grid;place-content:center;text-align:center;font-size:5vh;z-index:4}
 .card{padding:3vh 5vh;border:solid .55vh #ffce69;border-radius:4vh;background:#4a2716;max-width:92vw}.card h2{margin:0 0 2.5vh;font-size:5.5vh}
@@ -735,7 +735,7 @@ const guarded=(sim,b)=>b.state==='block'||b.single&&b.state==='free'&&!AIR(b)&&s
 // A hand that can make a swing: there, and not holding a shield.
 const swinger=(f,h)=>f.arms[h]&&!isShield(f.hands[h])&&f.ball!==h
 // Never a second shield. With one arm left a weapon is worth more than a shield, so a shield is left lying.
-const canTake=(f,it)=>!!freeHand(f)&&(!isShield(it.kind)||(f.arms.main&&f.arms.off&&!shieldOf(f)))
+const canTake=(f,it)=>!!freeHand(f)&&(!f.single||!isShield(it.kind)||f.ball!=='off')&&(!isShield(it.kind)||(f.arms.main&&f.arms.off&&!shieldOf(f)))
 const ready=i=>i.type==='weapon'&&i.rest>=PICKUP_WAIT
 function press(f,button){
  if(!(button in f.want))return
@@ -1027,7 +1027,7 @@ function strike(sim,a){
 }
 // What this hit costs. Returns 'weapon', 'arm', 'life' (the second arm) or null.
 function wound(sim,a,b){
- if(sim.ball)return null   // in the ball game a blow costs nobody his weapon, an arm or his life
+ if(sim.ball)return armed(b)&&b.combo>=3?loseNext(sim,b,a.face):null   // in the ball game a full combo knocks his weapon away; nobody loses an arm or his life
  if(armed(b)){return b.combo<3?null:loseNext(sim,b,a.face)}
  if(!armedFor(a)||(sim.hero&&a!==sim.hero&&b!==sim.hero&&!a.wild&&!b.wild))return null
  return loseNext(sim,b,a.face)
@@ -1041,6 +1041,7 @@ function loseNext(sim,b,way){
   throwItem(sim,b,{type:'weapon',kind,hand,vx:way*(90+sim.rand()*260),vh:680+sim.rand()*120,spin:way*(700+sim.rand()*400)})
   return'weapon'
  }
+ if(sim.ball)return null
  const hand=LOSE.find(h=>b.arms[h]);if(!hand){b.dead=true;return'life'}
  b.arms[hand]=false
  throwItem(sim,b,{type:'arm',hand,look:b.look,vx:way*(200+sim.rand()*160),vh:560+sim.rand()*120,spin:0})
@@ -1077,9 +1078,10 @@ function stepItems(sim,dt){
  // Touch a glowing weapon with an empty hand to take it.
  for(const f of sim.fighters){
   if(f.dead||f.h>45||f.state==='hit'||DOWNED.includes(f.state))continue
-  const hand=freeHand(f);if(!hand)continue
+  let hand=freeHand(f);if(!hand)continue
   const it=sim.items.find(i=>ready(i)&&canTake(f,i)&&Math.abs(i.x-f.x)<48&&Math.abs(rowOf(i.z)-rowOf(f.z))<26)
   if(!it)continue
+  if(f.single&&isShield(it.kind))hand='off'   // where a shield is carried
   f.hands[hand]=it.kind;sim.items.splice(sim.items.indexOf(it),1);sim.events.push({type:'pickup',f,item:it})
  }
 }
@@ -1995,9 +1997,9 @@ function beginFight(sim){
 // The player's team scores on the right, the rivals on the left. Nobody loses an arm or dies: blows knock men down and the ball loose.
 const BALL={
  match:120,                             // seconds. The clock stands still between a score and the next throw-in. Level at the end: the next score wins
- deep:150,                              // how deep the end zones are. They stop short of the chained animals, so nobody can be grabbed
+ deep:140,                              // how deep the end zones are. They stop short of the chained animals, so nobody can be grabbed
  size:23,fall:1900,bounce:.6,drag:1.1,  // how big it is, how it falls, bounces and slows down
- carry:.7,aiming:.5,                   // the carrier's speed, and while he takes aim
+ carry:.65,aiming:.5,                   // the carrier's speed, and while he takes aim
  reach:54,rows:25,                      // how near you must be to take it
  snatch:1,                              // how many blows in a row knock it out of his arm. A running tackle takes it off him outright
  shield:1.3,                            // seconds after a shield has stopped a blow before it can stop another
@@ -2009,10 +2011,16 @@ const BALL={
  keen:14,                                // how quickly a computer fighter strikes at the man with the ball, in blows a second
  pass:800,                              // the longest pass for computer fighters
  beastRow:246,                          // the line a loose animal follows to the far gate
- cheer:2.6,again:1.1,                   // after a score, then lined up again before the ball comes in
+ cheer:2.6,again:1.5,                   // after a score, then lined up again before the ball comes in
+ swap:{time:.8,nearer:190,down:.35},     // the player's man changes at most this often, when another is this much nearer the ball; and this soon if he is knocked over
+ chasers:2,                             // how many rivals go for the man with the ball at once
+ top:211,                               // everybody else pairs off and fights along here, at the top of the sand, out of the way
+ aside:290,                             // and this far to one side of the ball, towards the middle of the arena, still in view
+ join:210,                              // unless the ball comes this close
+ start:560,                             // how far back in his own half the side that was scored against starts, with the ball
  lost:11                                // it comes in again if nobody touches it for this long
 }
-const goalSide=team=>team?-1:1,fieldEnd=()=>DANGER-10,goalLine=()=>fieldEnd()-BALL.deep
+const goalSide=team=>team?-1:1,fieldEnd=()=>DANGER-36,goalLine=()=>fieldEnd()-BALL.deep
 // Nobody runs into reach of the chained animals by himself, but a man can be knocked there.
 const wallFor=(sim,f)=>!sim.ball||DOWNED.includes(f.state)||f.state==='hit'?EDGE:Math.max(fieldEnd(),Math.abs(f.x))
 // One weapon or one shield each; the other hand is for the ball.
@@ -2024,14 +2032,17 @@ function newBall(sim){
  sim.ball={x:0,z:depthOf(252),h:900,vx:0,vh:0,vr:0,spin:0,by:null,last:null,idle:0,held:0,off:0,goals:[0,0],phase:'set',t:0,clock:BALL.match,sudden:false,over:null,land:null}
  for(const f of sim.fighters)oneHand(f);return sim
 }
-// Everybody back to his own place, whole, and the ball drops into the middle. They may move when it lands.
-function throwIn(sim){
+// Everybody back to his own place, whole. After a score the side that let it in starts with the ball (Lee); otherwise it drops into the middle.
+// They may move when the whistle goes.
+function throwIn(sim,team){
  const B=sim.ball;if(B.by)emptyHand(B.by)
  sim.fighters=sim.fighters.filter(f=>f.team<2)   // a rider left on foot goes as well
  for(const f of sim.fighters){if(f!==sim.hero&&!f.brain)f.brain=newBrain(sim.others||'fight',sim.rand);resetFighter(f);oneHand(f);f.mem=null;f.aimT=0;f.aimed=null;if(f.brain){f.brain.job=null;f.brain.go=null}}
  if(sim.haz&&!sim.intro){sim.loose=[];sim.chariot=null;for(const g of sim.gates){g.state='closed';g.k=0;g.wait=0}const now=sim.time;sim.haz.looseAt=Math.max(sim.haz.looseAt,now+3+sim.rand()*6);sim.haz.chariotAt=Math.max(sim.haz.chariotAt,now+6)}
  sim.items=sim.items.filter(i=>i.type!=='weapon')
- Object.assign(B,{x:0,z:depthOf(252),h:1000,vx:0,vh:0,vr:0,by:null,last:null,idle:0,held:0,off:0,phase:'set',t:0,land:null});sim.events.push({type:'ball-new'})
+ Object.assign(B,{x:0,z:depthOf(252),h:1000,vx:0,vh:0,vr:0,by:null,last:null,idle:0,held:0,off:0,phase:'set',t:0,land:null});sim.events.push({type:'ball-new',team})
+ const first=sim.fighters.filter(f=>f.team===0)[0];if(sim.hero&&sim.hero!==first&&first)playAs(sim,first)
+ if(team!==undefined){const f=sim.fighters.find(f=>f.team===team);f.x=-goalSide(team)*BALL.start;f.z=depthOf(252);takeBall(sim,f);B.x=f.x;B.z=f.z;B.h=90}
 }
 const handFor=f=>f.hands.off&&!f.hands.main?'main':'off'
 // Whatever was in that hand hangs at his belt until the ball is gone.
@@ -2044,7 +2055,7 @@ function takeBall(sim,f){
 }
 function playAs(sim,f){
  const old=sim.hero;if(!f||f===old)return;old.brain=newBrain(sim.others||'fight',sim.rand);old.brain.wait=.2;old.input={dx:0,dy:0,block:false};old.aimT=0
- sim.hero=f;f.brain=null;f.queue=0;f.want.attack=f.want.jump=0;sim.events.push({type:'takeover',f,from:old})
+ sim.ball.since=0;sim.hero=f;f.brain=null;f.queue=0;f.want.attack=f.want.jump=0;sim.events.push({type:'takeover',f,from:old})
 }
 function emptyHand(f){const s=f.stow;f.ball=null;f.stow=null;f.aimT=0;f.aimed=null;if(s&&f.arms[s.hand]&&!f.hands[s.hand])f.hands[s.hand]=s.kind}
 function dropBall(sim,f,way=0){
@@ -2091,7 +2102,8 @@ function stepBall(sim,dt){
   B.clock=0;if(B.goals[0]!==B.goals[1])return finish(sim)
   B.sudden=true;sim.events.push({type:'ball-sudden'})
  }
- if(B.phase==='scored'){if(B.t>BALL.cheer)throwIn(sim);return}
+ if(B.phase==='scored'){if(B.t>BALL.cheer)throwIn(sim,1-B.scored);return}
+ if(B.phase==='set'&&B.by){if(B.t>BALL.again){B.phase='play';B.t=0;B.held=0;sim.events.push({type:'ball-whistle'})}return}
  const C=B.by
  // ---- carried ----
  if(C){
@@ -2102,7 +2114,7 @@ function stepBall(sim,dt){
   else if(C.aimT>0){if(C.state==='free')startThrow(sim,C);else if(C.state!=='throw'){C.aimT=0;C.aimed=null;C.input.aim=false}}
   B.x=C.x;B.z=C.z;B.h=C.h+90
   if(C.team<2&&C.x*goalSide(C.team)>=goalLine()){
-   B.goals[C.team]++;B.phase='scored';B.t=0;sim.events.push({type:'ball-score',team:C.team,f:C,x:C.x,z:C.z,h:C.h})
+   B.goals[C.team]++;B.scored=C.team;B.phase='scored';B.t=0;sim.events.push({type:'ball-score',team:C.team,f:C,x:C.x,z:C.z,h:C.h})
    if(B.sudden)finish(sim)
   }
   return
@@ -2134,40 +2146,58 @@ function stepBall(sim,dt){
 function finish(sim){const B=sim.ball;B.phase='over';B.t=0;B.over=B.goals[0]>B.goals[1]?0:1;sim.events.push({type:'ball-over',team:B.over})}
 // Between a score and the whistle nobody fights or runs.
 const ballStopped=sim=>!!sim.ball&&sim.ball.phase!=='play'
-// The player only steers left and right. Up and down the sand he goes by himself: to the ball, to the man who has it, or to whoever is in front.
-function steerDepth(sim,f){
- const B=sim.ball,row=rowOf(f.z),dx=f.input.dx,ahead=o=>(Math.abs(o.x-f.x)<150||Math.abs(dx)>.25&&(o.x-f.x)*dx>0);let to=null
- if(B.by===f)to=null
- else if(!B.by&&Math.abs((B.land||B).x-f.x)<800&&ahead(B.land||B))to=B.land?B.land.row:rowOf(B.z)
- else if(B.by&&B.by.team!==f.team&&Math.abs(B.by.x-f.x)<800&&ahead(B.by))to=rowOf(B.by.z)
- else{const o=sim.fighters.filter(o=>o.team!==f.team&&!DOWNED.includes(o.state)&&Math.abs(o.x-f.x)<330&&ahead(o)).sort((p,q)=>apart(f,p)-apart(f,q))[0];if(o)to=rowOf(o.z)}
- const d=to===null?0:to-row;f.input.dy=Math.abs(d)>3?clamp(d/14,-1,1):0
+// Without the ball the player has whichever of his men is nearest to it. It changes over only for a good reason, so that it never flickers.
+function nearestMan(sim,dt){
+ const B=sim.ball,h=sim.hero;if(!h||h.brain||B.phase!=='play'||B.by&&B.by.team===h.team)return
+ B.since=(B.since||0)+dt;const at=B.land?{x:B.land.x,z:depthOf(B.land.row)}:B,down=h.dead||DOWNED.includes(h.state)
+ const best=sim.fighters.filter(f=>f!==h&&f.team===h.team&&!f.dead&&!DOWNED.includes(f.state)).sort((p,q)=>apart(p,at)-apart(q,at))[0]
+ if(!best||h.dead&&best.dead)return
+ if(down?B.since>BALL.swap.down:B.since>BALL.swap.time&&!AIR(h)&&h.state!=='attack'&&h.state!=='tackle'&&apart(h,at)-apart(best,at)>BALL.swap.nearer)playAs(sim,best)
 }
 // ---- the computer's play ----
 // Shares out the jobs: carry, chase the carrier, go for the loose ball, get free for a pass. Anyone left over fights as usual.
 function planBall(sim,dt){
- const B=sim.ball;if(sim.hero&&!sim.hero.brain)steerDepth(sim,sim.hero)
+ const B=sim.ball;nearestMan(sim,dt)
+ if(!sim.aside||Math.abs(B.x)>400)sim.aside=Math.sign(B.x)||1
+ for(const f of sim.fighters){const b=f.brain;if(b&&b.job==='brawl'&&b.rival){b.foe=b.rival;b.lead=true;b.roam=3;b.go=null}}
  if((sim.ballT=(sim.ballT||0)-dt)>0&&B.by===sim.ballBy)return
  sim.ballT=.3;sim.ballBy=B.by
+ // At most two rivals go for the man with the ball, one of his own side keeps free for a pass, and whoever is left pairs off along the top (Lee, Claude).
+ const spare=[[],[]],at=B.land?{x:B.land.x,z:depthOf(B.land.row)}:B,near=list=>list.slice().sort((p,q)=>apart(p,at)-apart(q,at))
  for(const team of[0,1]){
-  const men=sim.fighters.filter(f=>f.team===team),free=men.filter(f=>f.brain&&f!==sim.hero&&f.brain.mode!=='stand');for(const f of free)f.brain.job=null
-  const at=B.land?{x:B.land.x,z:depthOf(B.land.row)}:B,near=list=>list.slice().sort((p,q)=>apart(p,at)-apart(q,at))
-  if(!B.by){const back=free.slice().sort((p,q)=>p.x*goalSide(team)-q.x*goalSide(team))[0];if(back&&apart(back,at)>260)back.brain.job='guard'
-   const first=near(men.filter(f=>!DOWNED.includes(f.state)))[0],go=first&&free.includes(first)?first:near(free)[0];if(go&&(go===first||apart(go,at)<420))go.brain.job='fetch'}
-  else if(B.by.team===team){
+  const men=sim.fighters.filter(f=>f.team===team&&!f.dead),free=men.filter(f=>f.brain&&f!==sim.hero&&f.brain.mode!=='stand'),player=men.find(f=>f===sim.hero&&!f.brain);for(const f of free){f.brain.job=null;f.brain.rival=null}
+  let left=near(free)
+  if(B.phase!=='play'){spare[team]=[];continue}
+  if(B.by&&B.by.team===team){
    if(B.by.brain)B.by.brain.job='carry'
-   // One runs ahead for a pass, the other clears the way.
-   const rest=near(free.filter(f=>f!==B.by));if(rest[0]){const foe=sim.fighters.filter(o=>o.team===1-team).sort((p,q)=>apart(p,B.by)-apart(q,B.by))[0];if(foe){rest[0].brain.job='clear';rest[0].brain.foe=foe;rest[0].brain.lead=true}}
-   if(rest[1])rest[1].brain.job='open'
-  }else{const list=near(free);list.forEach((f,i)=>{if(i<2){f.brain.job='chase';f.brain.foe=B.by;f.brain.lead=true}else f.brain.job='guard'})}
+   left=left.filter(f=>f!==B.by);const ahead=left.slice().sort((p,q)=>(q.x-p.x)*goalSide(team))[0];if(ahead){ahead.brain.job='open';left=left.filter(f=>f!==ahead)}
+  }else{
+   const up=left.filter(f=>!DOWNED.includes(f.state)),most=BALL.chasers-(player?1:0);let n=0
+   if(B.by)for(const f of up.slice(0,most)){f.brain.job=n&&apart(f,B)>BALL.leave?'guard':'chase';f.brain.foe=B.by;f.brain.lead=true;n++}
+   else{const first=near(men.filter(f=>!DOWNED.includes(f.state)))[0];for(const f of up.slice(0,most))if(f===first||!player||n||apart(f,at)<420){f.brain.job=n?'guard':'fetch';n++}}
+   left=left.filter(f=>!f.brain.job)
+   // Somebody in a side fight joins in when the ball comes right past him, but only in place of a man who is down.
+   if(n<most)for(const f of left)if(n<most&&apart(f,at)<BALL.join){f.brain.job=B.by?'chase':'fetch';f.brain.foe=B.by;n++}
+   left=left.filter(f=>!f.brain.job)
+  }
+  spare[team]=left
  }
+ for(const f of spare[0])for(const o of[spare[1].find(q=>!q.brain.rival)]){f.brain.job='brawl';if(o){f.brain.rival=o;o.brain.rival=f;o.brain.job='brawl'}}
+ for(const f of spare[1])f.brain.job='brawl'
 }
 function thinkBall(sim,f,dt){
  const b=f.brain,B=sim.ball,I=f.input,row=rowOf(f.z),job=b.job;if(!job)return
  const go=(x,r,pace=1)=>{const dx=x-f.x,dr=r-row;I.dx=Math.abs(dx)>16?clamp(dx/70,-1,1)*pace:0;I.dy=Math.abs(dr)>3?clamp(dr/14,-1,1):0;I.block=false}
  const side=goalSide(f.team),line=goalLine()
  if(job==='fetch'){if(B.land)go(B.land.x,B.land.row);else{const t=clamp(B.h/700,0,.5);go(B.x+B.vx*t,rowOf(B.z)+B.vr*t)}if(Math.abs(B.x-f.x)>60)f.want.attack=f.queue=0;return}
- if(job==='open'){go(clamp(B.x+side*(430+90*(f.id%3)),-line-50,line+50),rowOf(B.z)>255?222:284,.95);return}
+ if(job==='open'){go(clamp(B.x+side*(430+90*(f.id%3)),-line-50,line+50),rowOf(B.z)>264?243:288,.95);return}
+ if(job==='brawl'){
+  // The fight itself is an ordinary one; it only stays along the top, and keeps up with the ball so that there is always something going on behind.
+  const o=b.rival,mid=clamp(B.x-(sim.aside||1)*BALL.aside+(f.id%2?60:-60),-line+120,line-120),wide=o?Math.abs(o.x-f.x):0;f.input.block=false
+  if(!o||wide>190||Math.abs(f.x-mid)>330){const x=Math.abs(f.x-mid)>330?mid:o?o.x-Math.sign(o.x-f.x)*90:mid;go(x,BALL.top,.9);if(wide>190)f.want.attack=f.queue=0}
+  else{const d=BALL.top-row;I.dy=Math.abs(d)>3?clamp(d/14,-1,1):0}
+  return
+ }
  if(job==='guard'){const mine=-side*(line-60),in2=(B.x-mine)*side;go(in2<700?mine+side*40:mine+side*Math.min(520,in2*.35),clamp(rowOf(B.z),FAR_ROW+12,NEAR_ROW-12),.95);if(Math.abs(I.dx)<.3)f.face=side;if(B.by&&B.by.team!==f.team&&apart(f,B)<BALL.leave){b.job='chase';b.foe=B.by;b.lead=true}return}
  if((job==='chase'||job==='clear')&&b.foe){
   const o=b.foe,gap=apart(f,o),off=Math.abs(rowOf(o.z)-row),dx=Math.abs(o.x-f.x);b.roam=3;b.go=null
@@ -2182,6 +2212,7 @@ function thinkBall(sim,f,dt){
  const foes=sim.fighters.filter(o=>o.team!==f.team&&!DOWNED.includes(o.state)),ahead=foes.filter(o=>(o.x-f.x)*side>-30&&apart(o,f)<300).sort((p,q)=>apart(f,p)-apart(f,q))[0]
  f.want.attack=f.queue=0
  let to=row;if(ahead&&Math.abs(rowOf(ahead.z)-row)<34)to=clamp(row+(row>rowOf(ahead.z)?1:-1)*46,FAR_ROW+14,NEAR_ROW-14)
+ if(!ahead&&row<BALL.top+24)to=BALL.top+40
  go(side*(line+60),to);I.dx=side
  const cart=sim.chariot&&sim.chariot.state==='run'&&Math.abs(sim.chariot.x-f.x)<520
  if(f.state!=='free'||AIR(f))return
@@ -3747,9 +3778,9 @@ function readInput(f){
 }
 function moveStick(e){
  const size=stick.offsetWidth,reach=size*.32
- let dx=e.clientX-ox,dy=document.body.classList.contains('ball')?0:e.clientY-oy,len=Math.hypot(dx,dy)
+ let dx=e.clientX-ox,dy=e.clientY-oy,len=Math.hypot(dx,dy)
  // Past the rim the stick is dragged along, so turning back works at once.
- if(len>reach){const k=(len-reach)/len;ox+=dx*k;oy+=dy*k;dx=e.clientX-ox;dy=dy&&e.clientY-oy;len=reach}
+ if(len>reach){const k=(len-reach)/len;ox+=dx*k;oy+=dy*k;dx=e.clientX-ox;dy=e.clientY-oy;len=reach}
  const r=stick.parentElement.getBoundingClientRect()
  stick.style.translate=(ox-r.left-stick.offsetLeft-size/2)+'px '+(oy-r.top-stick.offsetTop-size/2)+'px'
  el('nub').style.translate=dx+'px '+dy+'px'
@@ -5083,10 +5114,11 @@ function ballWords(){
  // Down to black and back while everybody takes his place again.
  const k=B.phase==='scored'?clamp((B.t-BALL.cheer+.3)/.3,0,1):B.phase==='set'&&!sim.intro?clamp(1-B.t/.35,0,1):0;if(k){g.fillStyle='rgba(38,16,6,'+k+')';g.fillRect(0,0,W,707)}
 }
-// An arrow at the edge of the screen when the ball is out of sight.
+// The view stays with the ball, so the player's own man can be out of it: an arrow at the edge says where he is.
 function ballPointer(){
- const B=sim.ball;if(sim.intro||B.phase!=='play'||B.by===me)return;const [X]=onScreen(B.x,B.z);if(X>-15&&X<W+15)return
- const d=X<0?-1:1;g.save();g.translate(d<0?40:W-40,330);paintBall(g,17,0);g.scale(d,1);g.fillStyle='#ffda34';g.beginPath();g.moveTo(22,-10);g.lineTo(36,0);g.lineTo(22,10);g.fill();g.restore()
+ if(sim.intro||sim.ball.phase!=='play'||me.dead)return;const [X,Y]=onScreen(me.x,me.z);if(X>-10&&X<W+10)return
+ const d=X<0?-1:1,p=2*Math.sin(time*8);g.save();g.translate(d<0?34+p:W-34-p,Y-56);g.fillStyle='#ffe14d';g.strokeStyle='#5b2a0e';g.lineWidth=3;g.lineJoin='round';g.beginPath();g.moveTo(d*22,0);g.lineTo(-d*10,-19);g.lineTo(-d*10,19);g.closePath();g.fill();g.stroke()
+ g.textAlign='center';g.font='900 15px system-ui';g.lineWidth=4;g.strokeText('YOU',0,36);g.fillText('YOU',0,36);g.restore()
 }
 function ballEvent(e){
  if(e.type==='ball-bounce')sand({x:e.x,z:e.z,vx:0},Math.round(7*e.hard))
@@ -5268,9 +5300,14 @@ function follow(dt){
   // Rides in with them, and stays with the horse until it has gone.
   const I=sim.intro,bound=Math.max(0,WALL-W*.185),to=clamp((I.look??me.x)*SCALE,-bound,bound),w=I.look===null?5:7;lean=0;camY=0;camV+=((to-cam)*w*w-2*w*camV)*dt;cam=clamp(cam+camV*dt,-bound,bound);return
  }
- // After a score the view goes to the man who scored, and back to the player under the dark.
- if(sim.ball&&sim.ball.phase==='scored'){const end=Math.max(0,WALL-W*.185),to=clamp(sim.ball.x*SCALE,-end,end),w=6;lean=0;camV+=((to-cam)*w*w-2*w*camV)*dt;cam=clamp(cam+camV*dt,-end,end);return}
- if(sim.ball&&sim.ball.phase==='set'&&sim.ball.t<dt*2)cam=clamp(me.x*SCALE,-WALL,WALL)
+ // In the ball game the view follows whoever has the ball, on either side, or the ball itself while it is loose or in the air (Lee).
+ if(sim.ball){
+  const B=sim.ball,C=B.by,end=Math.max(0,WALL-W*.185),s=groundScale(B.z)/groundScale(centreDepth),on=C?C.x+C.vx*.16:B.x+(B.land?B.vx*.1:0),to=clamp(on*SCALE*s+(C&&B.phase==='play'?goalSide(C.team)*W*.07:0),-end,end),w=C?9:11
+  if(B.phase==='set'&&B.t<dt*2){cam=to;camV=0}   // under the dark, straight to the new start
+  camV+=((to-cam)*w*w-2*w*camV)*dt;cam=clamp(cam+camV*dt,-end,end);lean=0
+  camY+=(clamp((Math.max(C?C.h:B.h-60,0)*SCALE-120)*.36,0,66)-camY)*(1-Math.exp(-dt*9));if(camY<.05)camY=0
+  return
+ }
  const bound=Math.max(0,WALL-W*.185),foe=nearestFoe(sim,me)
  // v9's tracking, leaning a little towards the rival so both stay in view.
  lean+=((foe?clamp((foe.x-me.x)*SCALE*.3,-W*.14,W*.14):0)-lean)*(1-Math.exp(-dt*4))
@@ -5322,14 +5359,22 @@ function drawFighter(f){
  const s=fighterScale(f.z),[X,Y]=onScreen(f.x,f.z)
  if(X<-160||X>W+160)return
  g.save();if(f.coming)gatewayClip(g,Math.sign(f.x),rowOf(f.z));g.translate(X,Y);g.scale(s,s)
- // A ring on the sand in the team's colour, gold for the player.
- if(!f.dead&&!bench&&!sim.intro&&f.state!=='held'){g.save();g.globalAlpha=f===me?.95:.75;g.beginPath();g.ellipse(4,1,f===me?58:52,f===me?11.5:10,0,0,7);g.lineWidth=f===me?4:3.4;g.strokeStyle=f===me?'#ffda34':TEAM[Math.min(2,f.team)];g.stroke();g.restore()}
- g.save();const bounce=figure(g,f,time,ratio*s,f.h,lightOn?f.coming?indoors(f):lightAt(f.x,f.z,f.h):INDOORS);g.restore()
+ // A ring on the sand in the team's colour. The player's own is gold, bright and filled, and breathes, so that he is found at a glance (Lee).
+ // In the ball game the side fights along the top are a little darker, so that the ball stands out.
+ const own=f===me,side=sim.ball&&!own&&f.brain&&f.brain.job==='brawl'&&sim.ball.phase==='play'?1:0;f.dim=(f.dim||0)+(side-(f.dim||0))*.06
+ if(!f.dead&&!bench&&!sim.intro&&f.state!=='held'){
+  g.save();g.beginPath();const p=.5+.5*Math.sin(time*5.2),new1=Math.exp(-(time-arrowAt)*3.2)
+  if(own&&sim.ball){const k=1+.06*p+.9*new1;g.ellipse(4,1,72*k,15*k,0,0,7);g.fillStyle='rgba(255,214,40,'+(.34+.16*p)+')';g.fill();g.lineWidth=11;g.strokeStyle='rgba(140,56,0,.5)';g.stroke();g.lineWidth=6.5;g.strokeStyle='#ffd91f';g.stroke();g.beginPath();g.ellipse(4,1,61*k,11.6*k,0,0,7);g.lineWidth=2;g.strokeStyle='#fffbe0'}
+  else{g.globalAlpha=own?.95:.75-.3*f.dim;g.ellipse(4,1,own?58:52,own?11.5:10,0,0,7);g.lineWidth=own?4:3.4;g.strokeStyle=own?'#ffda34':TEAM[Math.min(2,f.team)]}
+  g.stroke();g.restore()
+ }
+ g.save();const bounce=figure(g,f,time,ratio*s,f.h,lightOn?f.coming?indoors(f):shaded(f):INDOORS);g.restore()
  if(f===me&&!f.dead&&!sim.intro){
   g.translate(0,-(f.state==='held'?f.h+70:f.h+MAN.tall(gearOf(f.look))+4)-bounce);arrow(g)
  }
  g.restore()
 }
+const shaded=f=>{const l=lightAt(f.x,f.z,f.h);if(f.dim>.02)l.dark=Math.min(.8,l.dark+.2*f.dim);return l}
 // Darker the deeper somebody still is in the gateway.
 const indoors=f=>{const l=lightAt(f.x,f.z);return{...l,dark:l.dark+.5*clamp((Math.abs(f.x)-HALF+40)/190,0,1)}}
 // The arc the blade has just swept, worked out from the swing itself.
