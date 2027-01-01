@@ -1770,5 +1770,15 @@
   "loop": true,
   "gain": 0.47,
   "seconds": 2.0
+ },
+ {
+  "id": 179,
+  "key": "whistle",
+  "event": "Whistle (stand-in)",
+  "path": "assets/audio/hazards/whistle.wav",
+  "group": "hazards",
+  "loop": false,
+  "gain": 0.47,
+  "seconds": 0.75
  }
 ]
