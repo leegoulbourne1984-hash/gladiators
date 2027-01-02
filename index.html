@@ -5305,10 +5305,10 @@ function hearHazard(e){
  case'gate-open':sfxFar('gate_open',e.side*HALF,{rank:5,level:1});break
  case'gate-close':sfxFar('gate_close',e.side*HALF,{rank:4,level:.9});break
  case'gate-shut':sfxFar('wall_collision',e.side*HALF,{rank:2,level:.35,least:.12});break
- case'ball-take':sfxAt('weapon_pickup',e.f.x,{level:mine(e.f)?.9:.45,rank:3});if(e.won)crowdRoar(.35);break
+ // No sound and no crowd when the ball changes hands (Lee, 2 Jan 2027: it happens far too often). Only the blow itself is heard.
  case'ball-throw':sfxAt('weapon_throw',e.f.x,{level:mine(e.f)?.9:.5,rank:3});break
  case'ball-bounce':sfxAt('land_light',e.x,{level:.25+.5*e.hard,rank:2,gap:.06});break
- case'ball-snatch':sfxAt('critical_hit',e.a.x,{level:.5,rank:3});crowdRoar(.5);break
+ case'ball-snatch':e.b.hushed=sim.time+.6;break
  case'ball-horn':sfxAt('battle_horn',0,{level:.9,rank:6});crowdRoar(1);ROAR.hold=2;break
  case'ball-whistle':case'ball-over':sfxFar('whistle',0,{level:.8,rank:6,least:.7});crowdRoar(.6);break
  case'ball-score':sfxAt('battle_horn',e.x,{level:.8,rank:6});crowdRoar(1);ROAR.hold=2;break
@@ -5356,7 +5356,7 @@ function watchIt(dt){
   if(f.state==='fall'&&Math.abs(f.x)>=EDGE-1&&Math.abs(w.vx)>300)between2('wall_collision',f.x,mine(f)||f.by===me.id,{rank:3,gap:.4})
   if(f.state===w.state)continue
   // Somebody has been knocked off their feet.
-  if(f.state==='fall'&&!f.dead)crowdRoar(mine(f)||f.by===me.id?.6:.35)
+  if(f.state==='fall'&&!f.dead&&!((f.hushed||0)>sim.time))crowdRoar(mine(f)||f.by===me.id?.6:.35)
   if(!mine(f))continue
   if(f.state==='block'&&shieldOf(f)&&sim.time-(f.raisedAt??-9)>.8){f.raisedAt=sim.time;sfxAt('shield_raise',f.x,{rank:2.5,level:.7})}
   if(f.state==='rise')sfxAt('get_up',f.x,{rank:1,level:.7})
