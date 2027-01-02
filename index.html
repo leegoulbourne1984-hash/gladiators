@@ -3924,7 +3924,7 @@ const SOUND_SETS={
  home:names('ui_tap ui_back ui_play ui_open ui_close ui_error ui_locked scroll_open crowd_menu_loop music_home'),
  armoury:names('fighter_select fighter_switch equip_helmet equip_armour equip_leather equip_sword equip_shield equip_weapon equip_remove appearance_change loadout_save ui_scroll music_armoury'),
  versus:names('vs_transition vs_team_enter vs_impact vs_search_loop vs_shuffle vs_electric_loop vs_spark vs_reveal vs_landing vs_ready countdown battle_horn battle_transition music_matchmaking'),
- battle:names('sword_swing_01 sword_swing_02 sword_hit_01 sword_hit_02 armour_hit grunt_hit_01 grunt_hit_02 grunt_hit_03 footstep_01 footstep_02 footstep_03 footstep_04 sword_clash_01 sword_clash_02 shield_block_metal shield_block_wood axe_swing axe_hit mace_swing mace_hit spear_thrust spear_hit trident_hit dagger_swing punch_swing_01 punch_swing_02 punch_hit_01 punch_hit_02 punch_hit_03 tackle_launch tackle_hit tackle_ground air_attack critical_hit knockback knockout run_armour jump double_jump land_light land_heavy slide fall get_up shield_raise shield_bash weapon_drop weapon_pickup grunt_attack_01 grunt_attack_02 grunt_attack_03 grunt_jump grunt_tackle grunt_fall fighter_defeat lion_idle lion_growl lion_roar_01 lion_roar_02 lion_lunge lion_bite lion_paws chain_idle chain_pull chain_snap_tight gate_open gate_close whistle weapon_throw horse_hoof_01 horse_hoof_02 horse_snort chariot_wheels wall_collision crowd_battle_loop torch_loop banner_flap music_victory music_defeat')
+ battle:names('sword_swing_01 sword_swing_02 sword_hit_01 sword_hit_02 armour_hit grunt_hit_01 grunt_hit_02 grunt_hit_03 footstep_01 footstep_02 footstep_03 footstep_04 sword_clash_01 sword_clash_02 shield_block_metal shield_block_wood axe_swing axe_hit mace_swing mace_hit spear_thrust spear_hit trident_hit dagger_swing punch_swing_01 punch_swing_02 punch_hit_01 punch_hit_02 punch_hit_03 tackle_launch tackle_hit tackle_ground air_attack critical_hit knockback knockout jump double_jump land_light land_heavy slide fall get_up shield_raise shield_bash weapon_drop weapon_pickup grunt_attack_01 grunt_attack_02 grunt_attack_03 grunt_jump grunt_tackle grunt_fall fighter_defeat lion_idle lion_growl lion_roar_01 lion_roar_02 lion_lunge lion_bite chain_pull chain_snap_tight gate_open gate_close whistle weapon_throw horse_hoof_01 horse_hoof_02 horse_snort chariot_wheels wall_collision crowd_battle_loop torch_loop banner_flap music_victory music_defeat')
 }
 const soundNote=(k,e)=>{if(!SOUND.last['!'+k]){SOUND.last['!'+k]=1;console.warn('Sound not available: '+k,e&&e.message||'')}}
 // ---- loading ----
@@ -5228,8 +5228,21 @@ function grunt(f,key,part=mine(f),rank=2){
  if(sim.time-(f.gruntAt??-9)<.35)return
  if(sfxAt(key,f.x,{level:mine(f)?.9:part?.6:OTHER_VOICES,rank:mine(f)?rank+2:part?rank+1:1,kind:'grunt'}))f.gruntAt=sim.time
 }
+// Lee, 2 Jan 2027: too much small metal noise, like coins, all through a match. METAL.on=false brings it all back.
+// never: always swapped for a dull sound, or nothing. rare: real metal only from the player's own fight, and only one in METAL.gap seconds.
+const METAL={on:true,gap:3,at:-9,sim:null,
+ never:{armour_hit:'sword_hit_01',trident_hit:'spear_hit',dagger_swing:'sword_swing_02',shield_raise:'',chain_pull:''},
+ rare:{sword_clash_01:'punch_hit_01',sword_clash_02:'punch_hit_02',shield_block_metal:'shield_block_wood',weapon_drop:'',weapon_pickup:'',chain_snap_tight:''}}
+function calmKey(key,part){
+ if(!METAL.on)return key
+ if(key in METAL.never)return METAL.never[key]
+ if(!(key in METAL.rare))return key
+ if(METAL.sim!==sim){METAL.sim=sim;METAL.at=-9}
+ if(!part||sim.time-METAL.at<METAL.gap)return METAL.rare[key]
+ METAL.at=sim.time;return key
+}
 // A sound two fighters make between them.
-const between2=(key,x,part,o={})=>sfxAt(key,x,{vary:true,...o,rank:part?(o.rank||4):1,level:(o.level??1)*(part?1:OTHERS),kind:part?'':'other'})
+const between2=(k,x,part,o={},key=calmKey(k,part))=>key&&sfxAt(key,x,{vary:true,...o,rank:part?(o.rank||4):1,level:(o.level??1)*(part?1:OTHERS),kind:part?'':'other'})
 // A mistake in here must never stop a fight.
 function hear(e){if(!bench)try{hearIt(e)}catch(x){soundNote('event '+e.type,x)}}
 function hearIt(e){
@@ -5237,13 +5250,13 @@ function hearIt(e){
  switch(e.type){
  case'dust':
   if(!own)break
-  if(e.step){f.strides=(f.strides||0)+1;sfxAt(f.strides%3===0&&metal(f)?'run_armour':oneOf('footstep_01','footstep_02','footstep_03','footstep_04'),f.x,{kind:'step',vary:true,rank:1.5,level:.7})}
+  if(e.step){sfxAt(oneOf('footstep_01','footstep_02','footstep_03','footstep_04'),f.x,{kind:'step',vary:true,rank:1.5,level:.7})}
   if(e.skid)sfxAt('slide',f.x,{vary:true,rank:1,level:.5,gap:.7});break
  case'jump':if(own){sfxAt(e.big?'double_jump':'jump',f.x,{rank:2.5,level:.8});if(Math.random()<.25)grunt(f,'grunt_jump',true,1)}break
  case'landed':if(own)sfxAt(e.hard>1.2?'land_heavy':'land_light',f.x,{vary:true,level:.8});break
  case'swing':{
   if(!own)break
-  const w=weaponSound(f,e.move),air=e.move==='airslash'||e.move==='chop';sfxAt(air?'air_attack':SWING_SOUND[w](),f.x,{vary:true,rank:3,level:.7})
+  const w=weaponSound(f,e.move),air=e.move==='airslash'||e.move==='chop';sfxAt(calmKey(air?'air_attack':SWING_SOUND[w](),true),f.x,{vary:true,rank:3,level:.7})
   if(f.chain===3||Math.random()<.15)grunt(f,oneOf('grunt_attack_01','grunt_attack_02','grunt_attack_03'),true,1);break}
  case'hit':{
   const w=weaponSound(e.a,e.move),big=e.count>=3
@@ -5269,12 +5282,14 @@ function hearIt(e){
   const p=HEARD.pairs.find(p=>p.wait.has(f));if(p){p.wait.delete(f);if(!p.wait.size){HEARD.pairs.splice(HEARD.pairs.indexOf(p),1);between2('tackle_ground',f.x,p.part,{rank:3})}break}
   if((f.quietFall||0)>sim.time||e.n===10)break
   between2('fall',f.x,own||f.by===me.id,{rank:3,level:e.soft?.7:1});break}
- case'land':{const it=e.item,near=Math.abs(it.x-me.x)<260;if(it.type==='weapon'&&it.bounce<(near?3:2)&&it.rest<0)between2('weapon_drop',it.x,near,{rank:1.5,level:it.bounce<2?.6:.25,gap:.12});break}
+ case'land':{const it=e.item,near=Math.abs(it.x-me.x)<260;if(it.type==='weapon'&&it.bounce<1&&it.rest<0)between2('weapon_drop',it.x,near,{rank:1.5,level:it.bounce<2?.6:.25,gap:.12});break}
  case'pickup':between2('weapon_pickup',f.x,own);break
  }
  if(e.type.startsWith('lion-'))hearLion(e)
  else hearHazard(e)
 }
+// Lee, 2 Jan 2027: a small metal noise, like a coin, kept repeating. The pack's paw sound (lion_paws) is a clear bell note at 1.4 and 1.7 kHz
+// and played on every step of every animal. Gone with it: armour on every third stride, the idle chain, a dropped weapon's second and third bounce.
 // The lions matter when the player is near them or in their jaws. Otherwise they are part of the background.
 function hearLion(e){
  const l=e.l,x=lionX(l),close=l.target===me&&['windup','lunge','bite','maul'].includes(l.state)||Math.abs(x-me.x)<620,say=(k,o={})=>sfxAt(k,x,{...o,rank:close?o.rank||3:1,level:(o.level??1)*(close?.9:.2),kind:close?'':'other',rate:l.V.voice}),now=sim.time,rest=(k,s)=>{const q='h_'+k;if(now-(l[q]??-9)<s)return false;l[q]=now;return true}
@@ -5287,8 +5302,8 @@ function hearLion(e){
  case'lion-roar':if(l.state==='pace'&&rest('roar',6))say(oneOf('lion_roar_01','lion_roar_02'),{level:.6,rank:1.5,gap:5});break
  case'lion-paws':
   if(e.hard){if(l.state==='lunge')say('lion_lunge',{rank:4,gap:.3})}
-  else if(close&&rest('paws',.4)){say('lion_paws',{level:.35,rank:.8,vary:true});if(Math.random()<.08&&rest('chain',6))say('chain_idle',{level:.35,rank:.8})}break
- case'lion-taut':say('chain_snap_tight',{level:.8,gap:.3});if(close)say('chain_pull',{delay:.55,rank:2,level:.7,gap:.3});break
+  break
+ case'lion-taut':if(!close||l.state==='pace')break;if(calmKey('chain_snap_tight',true))say('chain_snap_tight',{level:.8,gap:.3});if(calmKey('chain_pull'))say('chain_pull',{delay:.55,rank:2,level:.7,gap:.3});break
  case'lion-break':sfxFar(oneOf('lion_roar_01','lion_roar_02'),x,{rank:5,level:.95,rate:l.V.voice});break
  case'lion-loose':sfxFar('wall_collision',x,{rank:5,level:.7,least:.4});sfxFar('chain_snap_tight',x,{rank:5,level:1,least:.5});sfxFar('lion_roar_02',x,{rank:5,level:.9,rate:l.V.voice,delay:.15});crowdRoar(1);break
  case'lion-bite':say('lion_bite',{rank:5});grunt(e.f,'grunt_hit_03',mine(e.f),3);crowdRoar(.7);break
@@ -5320,7 +5335,6 @@ function hearHazard(e){
  case'beast-kill':grunt(e.f,'fighter_defeat',true,4);crowdRoar(1);break
  case'beast-land':voice('land_heavy',{level:.45,rank:2,gap:.2});break
  case'beast-swipe':voice('air_attack',{level:.7,rate:.8});break
- case'beast-paws':if(near)voice('lion_paws',{level:e.run>.5?.55:.35,rank:1.2,vary:true,gap:.09});break
  case'beast-reel':voice('lion_growl',{level:.8,rate:deep*1.25,gap:.3});break
  case'beast-die':voice('lion_roar_02',{rank:5,rate:deep*.8});crowdRoar(.9);break
  case'beast-down':voice('fall',{rate:.75,rank:3});break
@@ -5338,7 +5352,7 @@ function hearHazard(e){
  case'extras-coming':crowdRoar(.9);break
  case'chariot-hoof':sfxFar(e.lead?'horse_hoof_01':'horse_hoof_02',c.x,{vary:true,level:e.lead?.85:.6,rank:2.5,gap:.03,least:.1});break
  case'chariot-shove':voice('tackle_hit',{rate:.8});break
- case'rider-swing':sfxAt(SWING_SOUND[weaponSound(e.f,e.move)](),e.f.x,{vary:true,level:.6,rank:3});break
+ case'rider-swing':sfxAt(calmKey(SWING_SOUND[weaponSound(e.f,e.move)]()),e.f.x,{vary:true,level:.6,rank:3});break
  case'rider-out':grunt(e.f,'grunt_fall',mine(e.a),3);between2('knockback',e.x,mine(e.a),{rank:4});crowdRoar(1);break
  }
 }
@@ -5358,7 +5372,7 @@ function watchIt(dt){
   // Somebody has been knocked off their feet.
   if(f.state==='fall'&&!f.dead&&!((f.hushed||0)>sim.time))crowdRoar(mine(f)||f.by===me.id?.6:.35)
   if(!mine(f))continue
-  if(f.state==='block'&&shieldOf(f)&&sim.time-(f.raisedAt??-9)>.8){f.raisedAt=sim.time;sfxAt('shield_raise',f.x,{rank:2.5,level:.7})}
+  if(f.state==='block'&&shieldOf(f)&&sim.time-(f.raisedAt??-9)>.8){f.raisedAt=sim.time;if(calmKey('shield_raise'))sfxAt('shield_raise',f.x,{rank:2.5,level:.7})}
   if(f.state==='rise')sfxAt('get_up',f.x,{rank:1,level:.7})
  }
  if(over&&!H.over){H.over=true;crowdRoar(1);ROAR.hold=2.2}
